@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Block nothing: all content is public research notes.
+Sitemap: https://anuxlab.github.io/sitemap.xml
