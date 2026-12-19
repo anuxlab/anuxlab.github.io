@@ -1,0 +1,115 @@
+/* CS Question Vault. Look follows the "briefing room" template: paper cards, notch, mono labels, serif titles.
+   Scoped under .pyq so it cannot leak into the rest of the site. Works in light and dark (slate) schemes. */
+html{scroll-behavior:smooth}
+.pyq{--p-ink:#10203a;--p-paper:#f7f2e4;--p-paper2:#eee5ce;--p-card:#fbf8ef;--p-brass:#b3812c;--p-brass2:#8c6420;--p-teal:#1f5c52;--p-rust:#a23e36;
+  --p-text:#1d2230;--p-soft:#565c6b;--p-line:rgba(16,32,58,.15);--p-chip:#fffdf6;--p-shadow:0 14px 28px -20px rgba(16,32,58,.5);
+  --mono:ui-monospace,"IBM Plex Mono",SFMono-Regular,Menlo,Consolas,monospace;--serif:"Fraunces",Georgia,"Times New Roman",serif;color:var(--p-text)}
+[data-md-color-scheme="slate"] .pyq{--p-ink:#dbe5f7;--p-paper:#141a26;--p-paper2:#1a2233;--p-card:#1b2335;--p-brass:#d9a441;--p-brass2:#e6b95c;--p-teal:#5eead4;--p-rust:#f08a80;
+  --p-text:#e3e8f3;--p-soft:#9aa6bd;--p-line:rgba(190,205,235,.18);--p-chip:#222c42;--p-shadow:0 14px 28px -20px rgba(0,0,0,.8)}
+.pyq-lead{margin:.2rem 0 1.1rem;max-width:46rem;color:var(--md-default-fg-color--light);font-size:.82rem;line-height:1.65}
+.pyq-lead b{color:var(--md-default-fg-color)}
+.md-typeset h1:has(+ .pyq-lead){font-family:Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+
+/* ---------- filters ---------- */
+.pyq-fold{display:none;font:inherit;font-size:.72rem;font-weight:700;margin:0 0 .5rem;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--p-line);background:var(--p-card);color:var(--p-text);cursor:pointer}
+.pyq-fold::after{content:" ▾"}
+.pyq-fold[aria-expanded=false]::after{content:" ▸"}
+.pyq-filters{border:1px solid var(--p-line);background:var(--p-paper2);border-radius:12px;padding:.7rem 1rem;margin-bottom:.9rem;box-shadow:0 6px 18px -16px rgba(16,32,58,.5)}
+.pyq-row{display:flex;flex-wrap:wrap;gap:.4rem .7rem;align-items:center;padding:.28rem 0}
+.pyq-lbl{width:4rem;flex:none;font:600 .58rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--p-soft)}
+.pyq-chips{display:flex;flex-wrap:wrap;gap:.32rem}
+.pyq-chip{font:500 .68rem/1.2 var(--mono);padding:.26rem .65rem;border:1px solid var(--p-line);border-radius:999px;background:var(--p-chip);color:var(--p-text);cursor:pointer;transition:border-color .15s,background .15s,color .15s,transform .1s}
+.pyq-chip:hover{border-color:var(--p-brass)}
+.pyq-chip:active{transform:scale(.97)}
+.pyq-chip.is-on{background:var(--p-ink);border-color:var(--p-ink);color:var(--p-paper)}
+.pyq-chip--subj{border-left:3px solid var(--c)}
+.pyq-chip--subj.is-on{background:var(--c);border-color:var(--c);color:#fff}
+.pyq select,.pyq input[type=search],.pyq input[type=text]{font:inherit;font-size:.74rem;padding:.38rem .6rem;border:1px solid var(--p-line);border-radius:6px;background:var(--p-chip);color:var(--p-text);max-width:100%}
+.pyq input[type=search]{min-width:13rem;flex:1;max-width:22rem}
+.pyq select:focus-visible,.pyq input:focus-visible,.pyq button:focus-visible{outline:2px solid var(--p-brass);outline-offset:2px}
+.pyq-btn{font:600 .72rem/1 var(--mono);padding:.45rem .9rem;border:1px solid var(--p-teal);border-radius:6px;background:var(--p-teal);color:#fff;cursor:pointer;transition:filter .15s,transform .1s}
+[data-md-color-scheme="slate"] .pyq-btn{color:#06201c}
+.pyq-btn:hover{filter:brightness(1.1)}.pyq-btn:active{transform:translateY(1px)}
+.pyq-btn--ghost{background:transparent;color:var(--p-rust);border-color:var(--p-rust)}
+.pyq-bar{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:space-between;align-items:center;font:.66rem var(--mono);color:var(--p-soft);margin:.3rem 0 .9rem}
+#pyq-count{color:var(--p-ink);font-weight:600}
+#pyq-mix{display:flex;flex-wrap:wrap;gap:.2rem .9rem}
+#pyq-mix i{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.3rem}
+.pyq-sort select{font:inherit;font-size:.66rem;padding:.2rem .4rem}
+
+/* ---------- cards: one or two per row ---------- */
+.pyq-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,27rem),1fr));gap:1.4rem 1.2rem;align-items:start}
+.pyq-card{position:relative;display:flex;flex-direction:column;background:var(--p-card);border:1px solid var(--p-line);border-radius:6px;padding:0 0 .2rem;box-shadow:0 1px 0 rgba(16,32,58,.04);animation:pyq-rise .35s ease both;transition:transform .18s ease,box-shadow .18s ease}
+.pyq-card:hover{transform:translateY(-2px);box-shadow:var(--p-shadow)}
+.pyq-card::before{content:"";position:absolute;top:0;left:1.1rem;width:.8rem;height:.8rem;background:var(--p-paper);border:1px solid var(--p-line);border-radius:50%;transform:translateY(-50%)}
+.pyq-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:6px 0 0 6px;background:var(--c,var(--p-brass))}
+.pyq-card.is-ok::after{background:#16a34a}.pyq-card.is-bad::after{background:#dc2626}
+@keyframes pyq-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pyq-card{animation:none}html{scroll-behavior:auto}}
+.pyq-top{display:flex;align-items:center;gap:.65rem;padding:.95rem 1rem .6rem 1.2rem;border-bottom:1px dashed var(--p-line)}
+.pyq-badge{flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--p-ink);color:var(--p-paper);font:700 .56rem/1 var(--mono);letter-spacing:.06em;box-shadow:inset 0 0 0 2px var(--p-card),inset 0 0 0 3px var(--p-brass)}
+.pyq-crumb{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .4rem;font:.6rem/1.35 var(--mono);letter-spacing:.03em;text-transform:uppercase}
+.pyq-pill{padding:.12rem .5rem;border-radius:999px;background:var(--c);color:#fff;font-weight:700}
+.pyq-arrow{color:var(--p-soft)}
+.pyq-topic{color:var(--p-soft);font-weight:600}
+.pyq-tags{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.2rem}
+.pyq-tags i{font:700 .55rem/1 var(--mono);font-style:normal;padding:.18rem .4rem;border:1px solid var(--p-line);border-radius:3px;color:var(--p-soft);text-transform:uppercase;white-space:nowrap}
+.pyq-title{font:600 1.08rem/1.32 var(--serif);color:var(--p-ink);margin:.8rem 1rem .5rem 1.2rem;letter-spacing:-.005em}
+.md-typeset .pyq-title{margin:.8rem 1rem .5rem 1.2rem}
+.pyq-qtext{margin:.2rem 1rem .5rem 1.2rem;font-size:.78rem;line-height:1.6}
+.pyq-qopts{margin:.2rem 1rem .6rem 2.4rem;padding:0;font-size:.76rem;line-height:1.55}
+.pyq-qopts li{margin:.15rem 0}
+.pyq-hint{margin:.2rem 1rem .5rem 1.2rem;padding:.55rem .75rem;border-left:3px solid var(--p-brass);background:rgba(179,129,44,.12);border-radius:0 6px 6px 0;font-size:.74rem;line-height:1.55}
+.pyq-answer{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.35rem 1rem .4rem 1.2rem}
+.pyq-opts{display:inline-flex;gap:.3rem}
+.pyq-opt{font:700 .72rem var(--mono);width:2rem;height:2rem;border:1px solid var(--p-line);border-radius:50%;background:var(--p-chip);color:var(--p-text);cursor:pointer;transition:all .15s}
+.pyq-opt:hover{border-color:var(--p-brass)}
+.pyq-opt.is-on{background:var(--p-ink);color:var(--p-paper);border-color:var(--p-ink);transform:scale(1.06)}
+.pyq-answer input[type=text]{width:10rem}
+.pyq-out{font-size:.7rem;font-weight:600;flex-basis:100%}
+.pyq-out.ok{color:#16a34a}.pyq-out.bad{color:#dc2626}
+
+/* reveal panel */
+.pyq-reveal{margin:.3rem 1rem .5rem 1.2rem;padding:.2rem .85rem .6rem;border:1px solid var(--p-line);border-radius:8px;background:var(--p-paper);animation:pyq-rise .25s ease both}
+.pyq-keyline{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding:.55rem 0;border-bottom:1px dotted var(--p-line);font:.66rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--p-soft)}
+.pyq-keyline b{font-size:.9rem;color:var(--p-teal);letter-spacing:0}
+.pyq-ev{margin-left:auto;font:700 .55rem/1 var(--mono);padding:.22rem .5rem;border-radius:999px;text-transform:uppercase;letter-spacing:.05em;cursor:help;white-space:nowrap}
+.pyq-ev--script{background:rgba(22,163,74,.14);color:#15803d}
+.pyq-ev--reasoned{background:rgba(179,129,44,.16);color:var(--p-brass2,#8c6420)}
+.pyq-ev--key-only{background:rgba(86,92,107,.16);color:var(--p-soft,#565c6b)}
+[data-md-color-scheme="slate"] .pyq-ev--script{color:#6ee7a0}
+.pyq-sec h5{font:700 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--p-brass2);margin:.75rem 0 .3rem}
+.pyq-sec h5 small{font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--p-soft);margin-left:.4rem}
+.pyq-sec p{margin:.1rem 0;font-size:.76rem;line-height:1.65}
+.pyq-recall,.pyq-steps{margin:.1rem 0 .1rem 1.1rem;padding:0;font-size:.76rem;line-height:1.6}
+.pyq-recall li::marker{color:var(--p-brass);font-weight:700}
+.pyq-steps li{margin:.3rem 0}
+.pyq-steps em{display:block;font-style:normal;color:var(--p-soft);font-size:.7rem;padding-left:.6rem;border-left:2px solid var(--p-line);margin-top:.1rem}
+.pyq-note{font-size:.7rem;color:var(--p-soft);font-style:italic;margin:.6rem 0 0}
+.pyq code{font-size:.9em}
+
+.pyq-card footer{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.2rem;padding:.6rem 1rem .6rem 1.2rem;border-top:1px dashed var(--p-line);font-size:.68rem}
+.pyq-link{font:inherit;font-size:.68rem;font-weight:600;background:none;border:0;padding:0;color:var(--md-typeset-a-color);cursor:pointer}
+.pyq-link:hover,.pyq-card footer a:hover{text-decoration:underline}
+.pyq-more{text-align:center;margin:1.2rem 0}
+.pyq-muted{color:var(--md-default-fg-color--light);font-size:.78rem}
+#pyq-sentinel{height:1px}
+
+/* ---------- phones ---------- */
+@media (max-width:720px){
+  .pyq-fold{display:inline-block}
+  .pyq-filters.is-collapsed{display:none}
+  .pyq-lbl{width:100%}
+  .pyq-list{grid-template-columns:1fr}
+  .pyq-top{flex-wrap:wrap}
+  .pyq-tags{flex-direction:row}
+}
+
+/* ---------- paper pages ---------- */
+.pyq-source{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.5rem 0 1rem;font-size:.74rem;font-weight:600}
+.pyq-ok{color:#16a34a;font-size:.68rem;font-weight:600}
+.pyq-pending{color:var(--md-default-fg-color--light);font-size:.7rem;font-style:italic}
+.md-typeset h3[id^="q"]{margin-top:1.6em}
+.md-content__inner:has(.pyq){margin-bottom:2rem}
+.pyq-opts-list{font-size:.8rem}
+#f-subject{flex:1 1 calc(100% - 5rem);min-width:0}
