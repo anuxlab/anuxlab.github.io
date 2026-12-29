@@ -1,0 +1,15 @@
+# anuXlab: all content is public research notes. Everyone may crawl everything.
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://anuxlab.github.io/sitemap.xml
+Sitemap: https://anuxlab.github.io/sitemap.txt

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" width="680" height="230" font-family="Inter, system-ui, -apple-system, sans-serif">
+<text x="340.0" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#8b93a1">Precision vs Accuracy: Bias–Variance Decomposition (MSE = Bias² + Variance)</text>
+<circle cx="92.00" cy="112.00" r="56.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="92.00" cy="112.00" r="38.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="92.00" cy="112.00" r="20.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="92.00" cy="112.00" r="3.20" fill="#8b93a1" fill-opacity="1.0" stroke="none"/>
+<circle cx="95.00" cy="110.00" r="4.30" fill="#10b981" fill-opacity="0.92" stroke="none"/>
+<circle cx="90.00" cy="116.00" r="4.30" fill="#10b981" fill-opacity="0.92" stroke="none"/>
+<circle cx="96.00" cy="115.00" r="4.30" fill="#10b981" fill-opacity="0.92" stroke="none"/>
+<circle cx="88.00" cy="109.00" r="4.30" fill="#10b981" fill-opacity="0.92" stroke="none"/>
+<circle cx="93.00" cy="113.00" r="4.30" fill="#10b981" fill-opacity="0.92" stroke="none"/>
+<text x="92.0" y="190.0" text-anchor="middle" font-size="10" font-weight="600" fill="#8b93a1">Low Bias, Low Var</text>
+<text x="92.0" y="205.0" text-anchor="middle" font-size="9.5" font-weight="normal" fill="#8b93a1">(Accurate &amp; Precise)</text>
+<circle cx="257.00" cy="112.00" r="56.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="257.00" cy="112.00" r="38.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="257.00" cy="112.00" r="20.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="257.00" cy="112.00" r="3.20" fill="#8b93a1" fill-opacity="1.0" stroke="none"/>
+<circle cx="291.00" cy="90.00" r="4.30" fill="#f59e0b" fill-opacity="0.92" stroke="none"/>
+<circle cx="295.00" cy="86.00" r="4.30" fill="#f59e0b" fill-opacity="0.92" stroke="none"/>
+<circle cx="292.00" cy="92.00" r="4.30" fill="#f59e0b" fill-opacity="0.92" stroke="none"/>
+<circle cx="296.00" cy="87.00" r="4.30" fill="#f59e0b" fill-opacity="0.92" stroke="none"/>
+<circle cx="290.00" cy="88.00" r="4.30" fill="#f59e0b" fill-opacity="0.92" stroke="none"/>
+<text x="257.0" y="190.0" text-anchor="middle" font-size="10" font-weight="600" fill="#8b93a1">High Bias, Low Var</text>
+<text x="257.0" y="205.0" text-anchor="middle" font-size="9.5" font-weight="normal" fill="#8b93a1">(Precise, Biased)</text>
+<circle cx="422.00" cy="112.00" r="56.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="422.00" cy="112.00" r="38.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="422.00" cy="112.00" r="20.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="422.00" cy="112.00" r="3.20" fill="#8b93a1" fill-opacity="1.0" stroke="none"/>
+<circle cx="388.00" cy="136.00" r="4.30" fill="#3b82f6" fill-opacity="0.92" stroke="none"/>
+<circle cx="452.00" cy="84.00" r="4.30" fill="#3b82f6" fill-opacity="0.92" stroke="none"/>
+<circle cx="398.00" cy="82.00" r="4.30" fill="#3b82f6" fill-opacity="0.92" stroke="none"/>
+<circle cx="454.00" cy="134.00" r="4.30" fill="#3b82f6" fill-opacity="0.92" stroke="none"/>
+<circle cx="426.00" cy="106.00" r="4.30" fill="#3b82f6" fill-opacity="0.92" stroke="none"/>
+<text x="422.0" y="190.0" text-anchor="middle" font-size="10" font-weight="600" fill="#8b93a1">Low Bias, High Var</text>
+<text x="422.0" y="205.0" text-anchor="middle" font-size="9.5" font-weight="normal" fill="#8b93a1">(Unbiased, Noisy)</text>
+<circle cx="587.00" cy="112.00" r="56.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="587.00" cy="112.00" r="38.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="587.00" cy="112.00" r="20.00" fill="none" fill-opacity="0.45" stroke="#8b93a1"/>
+<circle cx="587.00" cy="112.00" r="3.20" fill="#8b93a1" fill-opacity="1.0" stroke="none"/>
+<circle cx="535.00" cy="152.00" r="4.30" fill="#ef4444" fill-opacity="0.92" stroke="none"/>
+<circle cx="579.00" cy="116.00" r="4.30" fill="#ef4444" fill-opacity="0.92" stroke="none"/>
+<circle cx="543.00" cy="106.00" r="4.30" fill="#ef4444" fill-opacity="0.92" stroke="none"/>
+<circle cx="581.00" cy="148.00" r="4.30" fill="#ef4444" fill-opacity="0.92" stroke="none"/>
+<circle cx="565.00" cy="136.00" r="4.30" fill="#ef4444" fill-opacity="0.92" stroke="none"/>
+<text x="587.0" y="190.0" text-anchor="middle" font-size="10" font-weight="600" fill="#8b93a1">High Bias, High Var</text>
+<text x="587.0" y="205.0" text-anchor="middle" font-size="9.5" font-weight="normal" fill="#8b93a1">(Inaccurate &amp; Noisy)</text>
+</svg>
